@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { crumbs } from '../../data/schema';
+import { blurbs } from '../../data/blurbs';
+const loans = (await getCollection('loans')).sort((a, b) => a.data.order - b.data.order);
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/*.jpg', { eager: true });
+const site = Astro.site!;
+---
+<Base title="Home Loans in California and Nevada | Catalina Alvarado" description="Compare FHA, VA, conventional, investment, refinance and downsizing loans in California and Nevada with Catalina Alvarado, NMLS #244848. Which fits you?"
+  graph={[crumbs(site, [['Home', '/'], ['Loans', '/loans']]), { '@type': 'ItemList', itemListElement: loans.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.data.short, url: new URL(`/loans/${l.id}`, site).href })) }]}>
+  <div class="wrap top"><h1>Which home loan fits your life?</h1>
+    <p class="lede">The best loan depends on who you are and what you plan to do with the home. Veterans should look at VA first. Buyers with limited savings or newer credit often compare FHA with low-down-payment conventional loans. Investors and people downsizing have their own paths.</p></div>
+  <div class="wrap">
+    <div class="table"><table>
+      <thead><tr><th scope="col">If this is you</th><th scope="col">Start with</th><th scope="col">Minimum down</th><th scope="col">Mortgage insurance</th></tr></thead>
+      <tbody>
+        <tr><td>You served in the military</td><td><a href="/loans/va-loans">VA loan</a></td><td>None for most eligible buyers</td><td>None. One-time funding fee</td></tr>
+        <tr><td>Your credit is still being built</td><td><a href="/loans/fha-loans">FHA loan</a></td><td>3.5%</td><td>Required</td></tr>
+        <tr><td>You have solid credit, limited savings</td><td><a href="/loans/first-time-home-buyers">Conventional, low down payment</a></td><td>3% on some programs</td><td>Under 20% down, can be cancelled</td></tr>
+        <tr><td>You want a rental</td><td><a href="/loans/investment-property">Conventional investment or DSCR</a></td><td>Higher than for your own home</td><td>Varies</td></tr>
+      </tbody></table></div>
+  </div>
+  <ul class="wrap list section">
+    {loans.map((l) => <li><a href={`/loans/${l.id}`}>
+      <Image quality={62} src={images[`../../assets/${l.data.image}.jpg`].default} alt="" widths={[400, 700]} sizes="(max-width: 48rem) 100vw, 30vw" />
+      <h2>{l.data.short}</h2></a><p class="soft">{blurbs[l.id]}</p></li>)}
+  </ul>
+  <Cta />
+</Base>
+<style>
+  .top{padding-block:clamp(2.5rem,6vw,5rem) 1rem}
+  .top h1{max-width:14em}
+  .lede{margin-top:1.4rem;max-width:42em}
+  table{min-width:44rem}
+  .list{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:3rem 2rem}
+  .list li{grid-column:span 2}
+  .list li:nth-child(-n+4){grid-column:span 3}
+  .list img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.75rem}
+  .list li:nth-child(7) img{object-position:50% 30%}
+  .list a{color:var(--ink);text-decoration:none}
+  .list h2{font-size:1.65rem;margin-block:1.1rem .35rem}
+  .list a:hover h2{color:var(--berry)}
+  @media (max-width:48rem){.list{grid-template-columns:1fr;gap:2.25rem}.list li,.list li:nth-child(-n+4){grid-column:auto}}
+</style>

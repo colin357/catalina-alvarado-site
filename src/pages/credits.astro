@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const px = (id: number) => `https://www.pexels.com/photo/${id}/`;
+---
+<Base title="Photo Credits | Catalina Alvarado" description="Sources and licenses for the photographs on this website." noindex>
+  <div class="wrap prose" style="padding-block:clamp(2.5rem,6vw,5rem);max-width:56rem">
+    <h1>Photo credits</h1>
+    <p>Portrait of Catalina Alvarado provided by Catalina. People and homes in the other photos are stock images. They are not clients or listings.</p>
+    <ul>
+      <li>Summerlin, Nevada from the air: <a href="https://commons.wikimedia.org/wiki/File:Summerlin,_Nevada_(9181119926).jpg">Ken Lund, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized and cropped.</li>
+      <li>Pexels License: <a href={px(7579042)}>couple outside a home</a>, <a href={px(4569340)}>family unpacking</a>, <a href={px(3768131)}>mother and daughter</a>, <a href={px(2102587)}>yellow bungalow</a>, <a href={px(30258144)}>East Bay view</a>, <a href={px(11874969)}>hillside homes</a>, <a href={px(1396132)}>stucco home</a>, <a href={px(4246091)}>moving boxes</a>.</li>
+      <li>Unsplash License: <a href="https://images.unsplash.com/photo-1554224155-6726b3ff858f">tax forms and calculator</a>.</li>
+    </ul>
+  </div>
+</Base>

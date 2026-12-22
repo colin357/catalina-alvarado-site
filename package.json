@@ -1,0 +1,25 @@
+{
+  "name": "catalina-alvarado-site",
+  "description": "Website for Catalina Alvarado, loan officer (NMLS #244848), Fairway Home Mortgage",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/colin357/catalina-alvarado-site.git"
+  },
+  "bugs": {
+    "url": "https://github.com/colin357/catalina-alvarado-site/issues"
+  },
+  "homepage": "https://github.com/colin357/catalina-alvarado-site#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module"
+}

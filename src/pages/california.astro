@@ -1,0 +1,29 @@
+---
+import State from '../components/State.astro';
+import img from '../assets/oakland.jpg';
+const faqs = [
+  { q: 'Do I need a jumbo loan to buy in the Bay Area?', a: 'Not necessarily. In 2027 the one-unit conforming limit is $1,283,100 in Alameda, Contra Costa, Marin, San Francisco, San Mateo, Santa Clara and several other counties. You need a jumbo loan only if you borrow more than your county’s limit.' },
+  { q: 'Can a Nevada-based loan officer help me buy in California?', a: 'Yes, if they are licensed in California. Catalina Alvarado, NMLS #244848, is licensed in both California and Nevada. Her office is in Las Vegas, and she works with California buyers by phone, email and online application.' },
+  { q: 'What down payment assistance does California offer?', a: 'CalHFA’s MyHome program offers eligible first-time buyers up to 3.5% of the price with a CalHFA FHA loan, or up to 3% with a CalHFA conventional loan, as a deferred junior loan.' },
+];
+---
+<State name="California" state="CA" h1="Can you still buy a home in California?" img={img}
+  title="California Home Loans and 2027 Loan Limits by County | Catalina Alvarado"
+  description="Buying in California? See 2027 conforming loan limits for all 58 counties, CalHFA down payment help and how to start. Catalina Alvarado, NMLS #244848."
+  alt="The East Bay seen from wooded hills, with San Francisco Bay behind it"
+  answer="Yes, and you may need less up front than you expect. California buyers can use FHA, VA and low-down-payment conventional loans, and CalHFA offers down payment help to eligible first-time buyers. In 2027, conforming loan limits range from $855,400 to $1,283,100 depending on the county."
+  ask="Is it California that feels impossible, or the version of the plan you have been picturing?" {faqs}>
+  <h2>What makes buying in California different?</h2>
+  <p>Prices are high, so the loan limit in your county matters. A conforming loan can go up to $1,283,100 in the most expensive counties. That keeps many buyers out of jumbo loans, which tend to have stricter requirements.</p>
+  <h2>How do people make it work?</h2>
+  <ul>
+    <li><b>They widen the map.</b> A county line can change both the price and your loan limit.</li>
+    <li><b>They buy a first home, not a forever home.</b> A condo or townhome can start building equity.</li>
+    <li><b>They buy with someone.</b> Siblings, partners and parents can apply together. Agree in writing on who owns what.</li>
+    <li><b>They live in one unit and rent the others.</b> See <a href="/loans/investment-property">two- to four-unit loans</a>.</li>
+    <li><b>They use the help that exists.</b> Read <a href="/questions/down-payment-assistance-california">what CalHFA offers</a>.</li>
+  </ul>
+  <h2>What does it cost beyond the loan?</h2>
+  <p>Budget for property taxes, possible local assessments and HOA dues. Get a homeowners insurance quote early, before you remove contingencies. In areas with wildfire risk, coverage can be harder to find and can change what you can afford.</p>
+  <Fragment slot="limits">In 2027 the one-unit conforming loan limit is $855,400 in much of California and reaches $1,283,100 in the highest-cost counties, including Alameda, Los Angeles, Orange, San Francisco and Santa Clara. San Diego County’s limit is $1,143,100.</Fragment>
+</State>

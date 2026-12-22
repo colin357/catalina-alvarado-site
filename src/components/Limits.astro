@@ -1,0 +1,27 @@
+---
+import data from '../data/loan-limits-2027.json';
+const { state } = Astro.props as { state: 'CA' | 'NV' };
+const rows = data[state] as [string, number, number, number, number][];
+const usd = (n: number) => '$' + n.toLocaleString('en-US');
+const name = state === 'CA' ? 'California' : 'Nevada';
+---
+<div class="table limits" tabindex="0" role="region" aria-label={`2027 conforming loan limits by county, ${name}`}>
+  <table>
+    <caption><span>2027 conforming loan limits, all {state === 'NV' ? rows.length - 1 : rows.length} {name} counties{state === 'NV' && ' and Carson City'}</span></caption>
+    <thead><tr><th scope="col">County</th><th scope="col">1 unit</th><th scope="col">2 units</th><th scope="col">3 units</th><th scope="col">4 units</th></tr></thead>
+    <tbody>{rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((n) => <td>{usd(n as number)}</td>)}</tr>)}</tbody>
+  </table>
+</div>
+<p class="soft src">Source: <a href="https://www.fhfa.gov/data/conforming-loan-limit">Federal Housing Finance Agency</a>, calendar year 2027. These are limits for conforming loans, not for what you can afford.</p>
+<style>
+  .limits{max-height:34rem;overflow:auto;border:1px solid var(--line);border-radius:.6rem;background:#fff}
+  caption{text-align:left;font-weight:650;padding:1rem}
+  caption span{display:block;max-width:min(40rem,72vw)}
+  th,td{padding:.65rem 1rem;white-space:nowrap}
+  td:first-child{font-weight:400}
+  tbody th{position:sticky;left:0;background:#fff}
+  thead th:first-child{left:0;z-index:1}
+  thead th{position:sticky;top:0;background:#fff;box-shadow:0 2px 0 var(--plum);border:0}
+  tbody tr:last-child>*{border-bottom:0}
+  .src{margin-top:.85rem;font-size:.98rem}
+</style>

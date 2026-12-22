@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { crumbs } from '../data/schema';
+import { person, office } from '../data/site';
+// With PUBLIC_LEAD_ENDPOINT set, the form posts JSON there (Total Expert, Zapier, etc). Without it, it opens an email to Catalina.
+const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || '';
+---
+<Base title="Contact Catalina Alvarado, Loan Officer | (510) 385-4525" description="Ask Catalina Alvarado a home loan question. Call (510) 385-4525 or email calvarado@fairwaymc.com. Licensed in California and Nevada, NMLS #244848." graph={[{ '@type': 'ContactPage', url: new URL('/contact', Astro.site).href }, crumbs(Astro.site!, [['Home', '/'], ['Contact', '/contact']])]}>
+  <div class="wrap grid">
+    <div>
+      <h1>What’s on your mind?</h1>
+      <p class="lede">You don’t need to be ready, and you don’t need the right words. Ask the question you actually have.</p>
+      <dl>
+        <div><dt>Call</dt><dd><a href={`tel:${person.tel}`}>{person.phone}</a></dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
+        <div><dt>Office</dt><dd>{office.street}<br />{office.city}, {office.region} {office.zip}</dd></div>
+        <div><dt>Ready to apply?</dt><dd><a href={person.apply}>Start on Fairway’s secure application</a></dd></div>
+      </dl>
+    </div>
+    <form action={`mailto:${person.email}`} method="get" data-endpoint={endpoint} data-email={person.email}>
+      <input type="hidden" name="subject" value="A question from your website" />
+      <label>Your name<input name="name" autocomplete="name" required /></label>
+      {endpoint && <label>Email or phone<input name="contact" required /></label>}
+      <label>Where are you looking?
+        <select name="state"><option>California</option><option>Nevada</option><option>Both, or not sure yet</option></select></label>
+      <label>When might you buy?
+        <select name="timing"><option>Just learning</option><option>In the next year</option><option>In the next three months</option><option>I already own a home</option></select></label>
+      <label>What would you like to understand?<textarea name="body" rows="5" required></textarea></label>
+      <p class="soft">Please don’t include your Social Security number, account numbers or other private financial details.</p>
+      <button class="btn" type="submit">{endpoint ? 'Send my question' : 'Open my email to Catalina'}</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-email]')!;
+  const status = form.querySelector('.status')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const { endpoint, email } = form.dataset;
+    if (!endpoint) {
+      const body = `${d.body}\n\nWhere: ${d.state}\nTiming: ${d.timing}\n\n${d.name}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent('A question from ' + d.name)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Your email app should open with the message ready to send. If it doesn’t, write to ${email}.`;
+      return;
+    }
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; status.textContent = 'Sending…';
+    try {
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, source: 'website' }) });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset(); status.textContent = 'Your question is on its way to Catalina.';
+    } catch { status.textContent = `That didn’t send. Please email ${email} instead.`; }
+    btn.disabled = false;
+  });
+</script>
+<style>
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(3rem,7vw,7rem);padding-block:clamp(2.5rem,6vw,5.5rem) var(--gap);align-items:start}
+  .lede{margin-block:1.3rem 2.5rem}
+  dl>div{padding-block:1.1rem;border-top:1px solid var(--line)}
+  dt{font-weight:650}
+  dd{font-size:1.1rem;overflow-wrap:anywhere}
+  form{background:var(--marigold);border-radius:.75rem;padding:clamp(1.5rem,3.5vw,3rem);display:grid;gap:1.25rem}
+  label{display:grid;gap:.4rem;font-weight:650}
+  input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1.5px solid var(--plum);border-radius:.45rem;padding:.7rem .85rem;width:100%;min-height:3rem}
+  form .soft{color:var(--plum);font-size:.98rem}
+  form :focus-visible{outline-color:var(--plum)}
+  .btn{justify-self:start}
+  .status:empty{display:none}
+  .status{font-weight:600}
+  @media (max-width:56rem){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>

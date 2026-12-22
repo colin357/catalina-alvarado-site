@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { crumbs } from '../../data/schema';
+const qs = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
+const groups = ['Getting started', 'Money down', 'Credit', 'Budget', 'Income'].map((g) => ({ g, items: qs.filter((q) => q.data.group === g) }));
+const site = Astro.site!;
+---
+<Base title="Mortgage Questions, Answered in Plain English | Catalina Alvarado" description="Straight answers to common home-buying questions in California and Nevada. Down payments, credit scores, closing costs, assistance programs and more."
+  graph={[crumbs(site, [['Home', '/'], ['Questions', '/questions']]), { '@type': 'ItemList', itemListElement: qs.map((q, i) => ({ '@type': 'ListItem', position: i + 1, name: q.data.title, url: new URL(`/questions/${q.id}`, site).href })) }]}>
+  <div class="wrap top"><h1>What do you want to understand first?</h1>
+    <p class="lede">Every answer starts with the short version, shows the numbers and links to the official source.</p></div>
+  <div class="wrap groups">
+    {groups.map(({ g, items }) => <section>
+      <h2>{g}</h2>
+      <ul>{items.map((q) => <li><h3><a href={`/questions/${q.id}`}>{q.data.title}</a></h3><p class="soft">{q.data.answer.match(/^.*?[.?!](?=\s)(?:\s.*?[.?!](?=\s|$))?/)?.[0]}</p></li>)}</ul>
+    </section>)}
+  </div>
+  <Cta heading="Didn’t find your question?" text="Send it to Catalina. If you are wondering about it, someone else is too." />
+</Base>
+<style>
+  .top{padding-block:clamp(2.5rem,6vw,5rem) clamp(2rem,4vw,3rem)}
+  .lede{margin-top:1.2rem}
+  .groups{padding-bottom:var(--gap)}
+  section{display:grid;grid-template-columns:1fr 2.4fr;gap:1rem 3rem;padding-block:2.25rem;border-top:2px solid var(--plum)}
+  h2{font-size:1.6rem}
+  ul{list-style:none;padding:0;display:grid;gap:1.75rem}
+  h3{font-size:clamp(1.3rem,2vw,1.6rem)}
+  h3 a{color:var(--ink);text-decoration-color:var(--marigold);text-decoration-thickness:2px}
+  h3 a:hover{color:var(--berry)}
+  li p{margin-top:.45rem;max-width:44em}
+  @media (max-width:48rem){section{grid-template-columns:1fr}}
+</style>

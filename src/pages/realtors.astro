@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { crumbs } from '../data/schema';
+import { person } from '../data/site';
+---
+<Base title="For Realtors in California and Nevada | Catalina Alvarado" description="Realtors in California and Nevada: work with a loan officer who educates buyers early, prepares them well and keeps you informed. Catalina Alvarado, NMLS #244848." graph={[crumbs(Astro.site!, [['Home', '/'], ['For Realtors', '/realtors']])]}>
+  <div class="wrap top"><h1>What if your buyers arrived already prepared?</h1>
+    <p class="lede">Catalina reaches people early, teaches them how buying works and helps them get financially ready. When they are ready to look at homes, they need a good agent. She wants to know who you are.</p>
+    <div class="row"><a class="btn" href={`mailto:${person.email}?subject=Realtor%20introduction`}>Introduce yourself</a><a class="btn ghost" href={`tel:${person.tel}`}>Call {person.phone}</a></div></div>
+  <section class="mist section"><div class="wrap two"><h2>How a partnership works</h2><div class="prose">
+    <ul>
+      <li><b>Buyers who understand their numbers.</b> They know their budget, their loan type and what to expect at closing.</li>
+      <li><b>Straight answers on tricky files.</b> Self-employed, VA, multi-unit or moving across state lines. Ask before you write the offer.</li>
+      <li><b>One contact for two states.</b> Catalina is licensed in California and Nevada, which helps when your client is leaving one for the other.</li>
+      <li><b>Buyers who are not ready yet are still worth a call.</b> Send them early. They get a plan, and they remember who introduced them.</li>
+    </ul>
+    <p class="soft">Federal law prohibits paying for referrals. Buyers are always free to choose their own lender and agent.</p>
+  </div></div></section>
+</Base>
+<style>
+  .top{padding-block:clamp(3rem,8vw,7rem)}
+  h1{max-width:13em}
+  .lede{margin-block:1.5rem 2rem}
+  .two{display:grid;grid-template-columns:1fr 1.8fr;gap:2rem clamp(2.5rem,6vw,6rem)}
+  @media (max-width:56rem){.two{grid-template-columns:1fr}}
+</style>

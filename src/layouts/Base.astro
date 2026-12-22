@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/catalina-alvarado.jpg';
+import { person, company, office } from '../data/site';
+import { baseGraph } from '../data/schema';
+
+interface Props { title: string; description: string; graph?: object[]; type?: string; noindex?: boolean }
+const { title, description, graph = [], type = 'website', noindex = false } = Astro.props;
+const site = Astro.site!;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
+const canonical = new URL(path, site).href;
+const p = await getImage({ src: portrait, width: 900, format: 'jpg' });
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...baseGraph(site, p.src), ...graph] }).replace(/</g, '\\u003c');
+const nav: [string, string][] = [['Loans', '/loans'], ['Questions', '/questions'], ['California', '/california'], ['Nevada', '/nevada'], ['About', '/about']];
+const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />}
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.jpg', site).href} />
+  <meta property="og:image:alt" content="Catalina Alvarado, loan officer with Fairway Home Mortgage, NMLS #244848" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f7b733" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline type="application/ld+json" set:html={jsonld} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="head">
+    <div class="wrap">
+      <a class="brand" href="/"><b>{person.name}</b><span>{company.name}, NMLS #{person.nmls}</span></a>
+      <nav class="nav desk" aria-label="Main">
+        {nav.map(([t, h]) => <a href={h} aria-current={current(h)}>{t}</a>)}
+        <a class="btn" href="/contact">Talk with Catalina</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav class="nav" aria-label="Main, mobile">
+          {nav.map(([t, h]) => <a href={h} aria-current={current(h)}>{t}</a>)}
+          <a href="/glossary">Glossary</a>
+          <a class="btn" href="/contact">Talk with Catalina</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot on-plum">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="name">{person.name}</p>
+          <p>{person.title}<br />NMLS #{person.nmls}</p>
+          <address style="margin-top:1rem">
+            {office.street}<br />{office.city}, {office.region} {office.zip}<br />
+            <a href={`tel:${person.tel}`}>{person.phone}</a><br />
+            <a href={`mailto:${person.email}`}>{person.email}</a>
+          </address>
+        </div>
+        <nav aria-label="Loans"><h2>Loans</h2><ul>
+          <li><a href="/loans/first-time-home-buyers">First-time buyers</a></li>
+          <li><a href="/loans/va-loans">VA loans</a></li>
+          <li><a href="/loans/fha-loans">FHA loans</a></li>
+          <li><a href="/loans/refinancing">Refinancing</a></li>
+          <li><a href="/loans/investment-property">Investment property</a></li>
+          <li><a href="/loans/relocation">Relocation</a></li>
+          <li><a href="/loans/downsizing">Downsizing</a></li>
+        </ul></nav>
+        <nav aria-label="Learn"><h2>Learn</h2><ul>
+          <li><a href="/questions">All questions</a></li>
+          <li><a href="/glossary">Mortgage glossary</a></li>
+          <li><a href="/california">California</a></li>
+          <li><a href="/nevada">Nevada</a></li>
+        </ul></nav>
+        <nav aria-label="Connect"><h2>Connect</h2><ul>
+          <li><a href="/about">About Catalina</a></li>
+          <li><a href="/realtors">For Realtors</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href={person.apply}>Apply with Fairway</a></li>
+          <li><a href={person.instagram}>Instagram</a></li>
+        </ul></nav>
+      </div>
+      <div class="legal">
+        <p class="eho">
+          <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 0 0 9v5h3v16h28V14h3V9L17 0Zm10 26H7V11.6L17 6l10 5.600V26Z" fill="currentColor"/><path d="M11 13h12v3.600H11zm0 6h12v3.600H11z" fill="currentColor"/></svg>
+          Equal Housing Opportunity
+        </p>
+        <p>{person.name}, NMLS #{person.nmls}. {company.legal}, doing business as {company.name}, NMLS #{company.nmls}. {company.hq}, {company.hqPhone}. Verify licenses at <a href={person.nmlsRecord}>nmlsconsumeraccess.org</a>.</p>
+        <p>California: Licensed by the Department of Financial Protection and Innovation under the California Residential Mortgage Lending Act, License No 41DBO-78367. Licensed by the Department of Financial Protection and Innovation under the California Financing Law, NMLS #2289. Loans made or arranged pursuant to a California Residential Mortgage Lending Act License. Nevada: Licensed Nevada Mortgage Lender.</p>
+        <p>This is not an offer to enter into an agreement. Not all customers will qualify. Information and programs are subject to change without prior notice. All products are subject to credit and property approval. Not all products are available in all states or for all dollar amounts. Other restrictions and limitations may apply. Fairway is not affiliated with any government agencies. This site is for education and is not legal, tax or financial advice.</p>
+        <p><a href="https://www.fairway.com/legal/legal-disclosures">Fairway legal disclosures</a> &nbsp; <a href="/credits">Photo credits</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

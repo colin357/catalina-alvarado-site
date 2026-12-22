@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import portrait from '../assets/catalina-alvarado.jpg';
+import { person, company, office, reviews } from '../data/site';
+import { crumbs, faqPage, ids } from '../data/schema';
+const site = Astro.site!;
+const faqs = [
+  { q: 'Is Catalina Alvarado a licensed loan officer?', a: `Yes. Her NMLS number is ${person.nmls}, and she is licensed in California and Nevada. Her employer, ${company.legal}, is NMLS #${company.nmls}.` },
+  { q: 'What does a loan officer do?', a: 'A loan officer explains which mortgages you may qualify for, collects your documents, submits your application and guides you until closing. The underwriter, not the loan officer, makes the final decision.' },
+  { q: 'Does Catalina only work with first-time buyers?', a: 'No. She also works with veterans, homeowners who want to refinance, investors, people relocating between California and Nevada, and homeowners who are downsizing.' },
+];
+---
+<Base title="About Catalina Alvarado, Loan Officer and Branch Manager | NMLS #244848" description="Meet Catalina Alvarado, loan officer and branch manager with Fairway Home Mortgage. Licensed in California and Nevada, NMLS #244848. Her approach and credentials." type="profile"
+  graph={[{ '@type': 'ProfilePage', url: new URL('/about', site).href, mainEntity: { '@id': ids(site).person } }, crumbs(site, [['Home', '/'], ['About', '/about']]), faqPage(faqs)]}>
+  <div class="wrap top">
+    <Image quality={62} src={portrait} alt="Portrait of Catalina Alvarado" widths={[420, 700, 1000]} sizes="(max-width: 56rem) 100vw, 38vw" loading="eager" fetchpriority="high" />
+    <div>
+      <h1>I would rather teach you than sell to you</h1>
+      <p class="lede sum">{person.summary}</p>
+      <div class="prose">
+        <p>Most people don’t need someone to push them toward a house. They need someone who will explain how it works, listen to what they want and tell them the truth about where they stand.</p>
+        <p>I believe in educating people. I want you to understand your options, make an informed decision and build something that lasts for your family. If the right answer is “not yet,” we make a plan for getting there.</p>
+        <p>I like to ask questions, because you know your life better than any lender does. What do you want this home to do for you? What have you been told that you never checked? The answers usually tell us where to begin.</p>
+      </div>
+    </div>
+  </div>
+  <section class="mist section">
+    <div class="wrap two">
+      <h2>Credentials you can check</h2>
+      <div class="table" style="margin:0"><table><tbody>
+        <tr><th scope="row">Name</th><td>{person.name}</td></tr>
+        <tr><th scope="row">Role</th><td>{person.title}</td></tr>
+        <tr><th scope="row">Company</th><td>{company.name} ({company.legal}, NMLS #{company.nmls})</td></tr>
+        <tr><th scope="row">Individual NMLS</th><td><a href={person.nmlsRecord}>#{person.nmls} on NMLS Consumer Access</a></td></tr>
+        <tr><th scope="row">Licensed in</th><td>California and Nevada</td></tr>
+        <tr><th scope="row">Office</th><td>{office.street}, {office.city}, {office.region} {office.zip}</td></tr>
+        <tr><th scope="row">Specialties</th><td>First-time buyers, VA loans, FHA loans, refinancing, investment property, relocation, downsizing</td></tr>
+        <tr><th scope="row">Reviews</th><td><a href={person.fairwayProfile}>{reviews.score} out of 5 from {reviews.count} reviews</a> on Fairway, as of {reviews.asOf}</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap two">
+      <h2>What you can expect when we work together</h2>
+      <div class="prose">
+        <ul>
+          <li><b>Plain words.</b> If a term is confusing, I will explain it another way until it makes sense.</li>
+          <li><b>Real comparisons.</b> You see more than one option, with the costs next to each other.</li>
+          <li><b>No judgment.</b> Debt, a low score or a late start are places to begin, not reasons to be embarrassed.</li>
+          <li><b>No pressure.</b> You decide if and when. My job is to make sure you know what you are deciding.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0"><div class="wrap two"><h2>Questions about Catalina</h2><Faq faqs={faqs} /></div></section>
+  <Cta />
+</Base>
+<style>
+  .top{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(2.5rem,6vw,6rem);padding-block:clamp(2rem,5vw,4.5rem) var(--gap);align-items:start}
+  .top img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:.75rem}
+  .sum{margin-block:1.6rem;padding-left:1.25rem;border-left:5px solid var(--marigold)}
+  .prose{max-width:40em}
+  .two{display:grid;grid-template-columns:1fr 1.8fr;gap:2rem clamp(2.5rem,6vw,6rem)}
+  tbody th{width:10.5rem}
+  td:first-child{font-weight:400}
+  @media (max-width:56rem){.top,.two{grid-template-columns:minmax(0,1fr)}.top img{aspect-ratio:1}}
+  @media (max-width:36rem){tbody th{width:7.5rem}}
+</style>

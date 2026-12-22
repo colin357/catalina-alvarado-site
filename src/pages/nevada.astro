@@ -1,0 +1,29 @@
+---
+import State from '../components/State.astro';
+import img from '../assets/vegas.jpg';
+const faqs = [
+  { q: 'Where is Catalina’s Las Vegas office?', a: 'Catalina’s office is at 9205 West Russell Road, Bldg 3, Suite 240, Office 250, Las Vegas, NV 89148. Call (510) 385-4525 before you visit so she can set aside time for you.' },
+  { q: 'What is the 2027 conforming loan limit in Clark County, Nevada?', a: 'The 2027 conforming loan limit in Clark County, which includes Las Vegas and Henderson, is $855,400 for a one-unit home. It is the same in every Nevada county.' },
+  { q: 'What down payment assistance does Nevada offer?', a: 'Nevada’s Home Is Possible program offers up to 5% of the loan amount for a down payment or closing costs. Published requirements include income up to $165,000 and a credit score of at least 640.' },
+];
+---
+<State name="Nevada" state="NV" h1="Could Nevada be where you finally own?" img={img}
+  title="Nevada Home Loans and 2027 Loan Limits | Catalina Alvarado, Las Vegas"
+  description="Buying in Las Vegas, Henderson, Reno or anywhere in Nevada? See 2027 loan limits, Home Is Possible assistance and HOA tips. Catalina Alvarado, NMLS #244848."
+  alt="Summerlin neighborhoods in the Las Vegas Valley from the air, with desert mountains beyond"
+  caption='Summerlin, Nevada. Photo by <a href="https://commons.wikimedia.org/wiki/File:Summerlin,_Nevada_(9181119926).jpg">Ken Lund</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cropped.'
+  answer="Nevada buyers can use FHA, VA and conventional loans, and the state’s Home Is Possible program offers up to 5% of the loan amount toward a down payment or closing costs, even if you have owned before. In 2027 the conforming loan limit is $855,400 for a one-unit home in every Nevada county."
+  ask="If you stopped renting this year, where would you want that money to go instead?" {faqs}>
+  <h2>What should buyers know about Las Vegas and Henderson?</h2>
+  <ul>
+    <li><b>HOA dues are common.</b> Many newer communities have one, and some have two. Dues count toward your debt-to-income ratio.</li>
+    <li><b>New construction is everywhere.</b> Builders often offer incentives through their own lender. You can still compare that offer with another Loan Estimate.</li>
+    <li><b>Special assessments may apply.</b> Some neighborhoods carry SID or LID balances for roads and utilities. Ask your agent before you make an offer.</li>
+    <li><b>Service members have options.</b> If you are stationed at Nellis, Creech or Fallon, look at a <a href="/loans/va-loans">VA loan</a> first.</li>
+  </ul>
+  <h2>Is there down payment help in Nevada?</h2>
+  <p>Yes. Home Is Possible is a statewide program and the main option does not require you to be a first-time buyer. Read <a href="/questions/down-payment-assistance-nevada">the current requirements and how repayment works</a>.</p>
+  <h2>Are you moving here from California?</h2>
+  <p>Many people do. You may be selling one home and buying another across a state line, with a new job or a remote one. Because Catalina is licensed in both states, you can plan both sides with one person. Start with <a href="/loans/relocation">how to time a relocation</a>.</p>
+  <Fragment slot="limits">In 2027 the conforming loan limit in every Nevada county is $855,400 for one unit, $1,095,250 for two, $1,323,900 for three and $1,645,350 for four.</Fragment>
+</State>

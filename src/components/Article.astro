@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Faq from './Faq.astro';
+import Cta from './Cta.astro';
+import Dti from './Dti.astro';
+import portrait from '../assets/catalina-alvarado.jpg';
+import { person, company, fmtDate } from '../data/site';
+import { ids, crumbs, faqPage } from '../data/schema';
+
+const { entry } = Astro.props;
+const d = entry.data;
+const site = Astro.site!;
+const { Content } = await render(entry);
+const isLoan = entry.collection === 'loans';
+const base = isLoan ? '/loans' : '/questions';
+const url = `${base}/${entry.id}`;
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const hero = d.image ? images[`../assets/${d.image}.jpg`].default : null;
+const all = await getCollection('questions');
+const related = d.related.map((id: string) => {
+  const r = all.find((q) => q.id === id);
+  if (!r) throw new Error(`${entry.id}: related "${id}" does not exist`);
+  return r;
+});
+const abs = (p: string) => new URL(p, site).href;
+const graph = [
+  {
+    '@type': 'Article', '@id': abs(url) + '#article', headline: d.title, description: d.description, abstract: d.answer,
+    url: abs(url), mainEntityOfPage: abs(url), datePublished: d.updated.toISOString().slice(0, 10), dateModified: d.updated.toISOString().slice(0, 10),
+    author: { '@id': ids(site).person }, publisher: { '@id': ids(site).person }, inLanguage: 'en-US',
+    citation: d.sources.map((s: any) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
+    ...(hero && { image: abs(hero.src) }),
+    ...(isLoan && { about: { '@type': 'FinancialProduct', name: d.short, provider: { '@id': ids(site).business }, areaServed: ['California', 'Nevada'] } }),
+  },
+  crumbs(site, [['Home', '/'], [isLoan ? 'Loans' : 'Questions', base], [d.short, url]]),
+  // When the title is itself a question, it leads the FAQ. Everything here is visible on the page.
+  faqPage(d.title.endsWith('?') ? [{ q: d.title, a: d.answer }, ...d.faqs] : d.faqs),
+];
+---
+<Base title={`${d.title} | ${person.name}`} description={d.description} graph={graph} type="article">
+  <article>
+    <header class:list={['top', hero && 'has-img']}>
+      <div class="wrap">
+        <div class="txt">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={base}>{isLoan ? 'Loans' : 'Questions'}</a></nav>
+          <h1>{d.title}</h1>
+          <p class="lede answer">{d.answer}</p>
+          <p class="by">By <a href="/about" rel="author">{person.name}</a>, NMLS #{person.nmls}. Updated <time datetime={d.updated.toISOString().slice(0, 10)}>{fmtDate(d.updated)}</time></p>
+        </div>
+        {hero && <Image quality={62} class="img" src={hero} alt={d.imageAlt} widths={[480, 800, 1200]} sizes="(max-width: 60rem) 100vw, 45vw" loading="eager" fetchpriority="high" />}
+      </div>
+    </header>
+    <div class="wrap body">
+      <div class="main">
+        <div class="prose"><Content /></div>
+        {entry.id === 'how-much-house-can-i-afford' && <Dti />}
+        <div class="ask"><span>Ask yourself</span><p>{d.ask}</p></div>
+        <section><h2>Related questions people ask</h2><Faq faqs={d.faqs} /></section>
+        <section class="sources"><h2>Sources</h2><ul>{d.sources.map((s: any) => <li><a href={s.url}>{s.name}</a></li>)}</ul>
+        <p class="soft">Program rules change. Figures were checked on {fmtDate(d.updated)}.</p></section>
+      </div>
+      <aside>
+        <div class="card">
+          <Image quality={62} src={portrait} alt={person.name} width={200} height={200} class="face" />
+          <p><b>{person.name}</b><br />{person.title}, {company.name}. Licensed in California and Nevada.</p>
+          <a class="btn" href="/contact">Ask about your situation</a>
+          <a class="tel" href={`tel:${person.tel}`}>{person.phone}</a>
+        </div>
+        <nav aria-label="Keep reading"><h2>Keep reading</h2><ul>{related.map((r: any) => <li><a href={`/questions/${r.id}`}>{r.data.short}</a></li>)}</ul></nav>
+      </aside>
+    </div>
+  </article>
+  <Cta />
+</Base>
+<style>
+  .top{background:var(--mist)}
+  .top .wrap{padding-block:clamp(2rem,4vw,3.25rem) clamp(2.5rem,5vw,4.5rem)}
+  .txt{max-width:52rem}
+  .has-img .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .has-img h1{font-size:clamp(2.2rem,4.1vw,3.5rem)}
+  .img{width:100%;aspect-ratio:5/6;max-height:36rem;object-fit:cover;border-radius:.75rem}
+  .crumbs{font-size:.98rem;margin-bottom:1.25rem;color:var(--soft)}
+  .crumbs a{color:var(--soft)}
+  .answer{margin-top:1.4rem;padding-left:1.25rem;border-left:5px solid var(--marigold)}
+  .by{margin-top:1.4rem;font-size:.98rem;color:var(--soft)}
+  .body{display:grid;grid-template-columns:minmax(0,46rem) 18rem;justify-content:space-between;gap:3rem 5rem;padding-block:clamp(3rem,6vw,5rem)}
+  .main .ask{margin-block:3.25rem}
+  .main section h2{font-size:clamp(1.55rem,2.5vw,2.05rem);margin-bottom:1.1rem}
+  .sources{margin-top:3.25rem}
+  .sources ul{padding-left:1.3rem;margin-bottom:.9rem}
+  aside{align-self:start;position:sticky;top:6.5rem;display:grid;gap:2.25rem}
+  .face{width:6rem;height:6rem;border-radius:.6rem;object-fit:cover;object-position:50% 22%;margin-bottom:1rem}
+  .card{font-size:1rem}
+  .card .btn{margin-block:1.1rem .6rem;width:100%}
+  .tel{display:block;text-align:center;padding:.4rem}
+  aside h2{font:650 1rem/1.4 var(--sans);letter-spacing:0;margin-bottom:.4rem}
+  aside ul{list-style:none;padding:0}
+  aside li a{display:block;padding:.55rem 0;border-bottom:1px solid var(--line)}
+  @media (max-width:60rem){
+    .has-img .wrap,.body{grid-template-columns:minmax(0,1fr)}
+    .img{aspect-ratio:3/2}
+    aside{position:static}
+    .card .btn{width:auto}.card .tel{display:inline-block;margin-left:1rem}
+  }
+</style>

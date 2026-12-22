@@ -1,0 +1,20 @@
+---
+import { person } from '../data/site';
+const { heading = 'What would you ask if you knew nobody would judge the question?', text = 'Start there. Tell Catalina where you are today, even if you are a year away from buying.' } = Astro.props;
+---
+<section class="cta on-plum section">
+  <div class="wrap grid">
+    <h2>{heading}</h2>
+    <div>
+      <p class="lede">{text}</p>
+      <div class="row"><a class="btn" href="/contact">Ask Catalina</a><a class="btn ghost" href={`tel:${person.tel}`}>Call {person.phone}</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem 5rem;align-items:end}
+  h2{font-size:clamp(2rem,4.2vw,3.4rem)}
+  .row{margin-top:1.75rem}
+  .cta{border-bottom:1px solid #5b3a67}
+  @media (max-width:56rem){.grid{grid-template-columns:1fr}}
+</style>
