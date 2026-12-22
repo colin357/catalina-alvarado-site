@@ -105,13 +105,13 @@ const faqs = [
   <Cta />
 </Base>
 <style>
-  .hero{background:var(--marigold)}
+  .hero{background:var(--lagoon)}
   .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:stretch;padding-right:0;max-width:none;padding-left:max(var(--gutter),calc((100vw - var(--wide))/2))}
   .hero .txt{align-self:center;padding-block:clamp(2.75rem,6vw,5.5rem)}
   .hero h1{font-size:clamp(2.7rem,5.9vw,5.25rem);line-height:1}
   .hero .lede{margin-block:1.6rem 2rem;max-width:31em}
   .face{width:100%;height:100%;max-height:min(46rem,calc(100svh - 4.75rem));min-height:30rem;object-fit:cover;object-position:50% 18%}
-  .hero .btn.ghost:hover{background:var(--plum)}
+  .hero .btn.ghost:hover{background:var(--deep)}
 
   .bgrid{display:grid;grid-template-columns:1fr 1.55fr;gap:3rem clamp(3rem,7vw,7rem)}
   .intro{align-self:start;position:sticky;top:7rem}
@@ -121,38 +121,38 @@ const faqs = [
   .belief summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1.5rem;padding:1.35rem 0}
   .belief summary::-webkit-details-marker{display:none}
   .belief h3{font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.2}
-  .belief summary:hover h3{color:var(--berry)}
+  .belief summary:hover h3{color:var(--link)}
   .belief summary::after{margin-top:.8em}
-  .belief details[open] h3{text-decoration:line-through;text-decoration-color:var(--berry);text-decoration-thickness:.07em;color:var(--soft)}
+  .belief details[open] h3{text-decoration:line-through;text-decoration-color:var(--link);text-decoration-thickness:.07em;color:var(--soft)}
   .in{padding:0 2.5rem 2rem 0;display:grid;gap:.9rem;justify-items:start;max-width:42em}
   .tag{font-weight:700;font-size:1.25rem;line-height:1.35}
-  .q{font:400 1.25rem/1.35 var(--serif);color:var(--berry)}
+  .q{font:400 1.25rem/1.35 var(--serif);color:var(--link)}
 
   .paths{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
   .paths img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:36% 60%;border-radius:.75rem}
-  .paths ul{list-style:none;padding:0;margin-top:1.75rem;border-top:1px solid #cfc2d6}
-  .paths li a{display:grid;grid-template-columns:11.5rem 1fr;gap:.2rem 1.5rem;padding:1.05rem .25rem;border-bottom:1px solid #cfc2d6;color:var(--ink);text-decoration:none;transition:background .15s,padding .15s}
-  .paths li a:hover{background:var(--marigold);padding-left:1rem}
+  .paths ul{list-style:none;padding:0;margin-top:1.75rem;border-top:1px solid #b9d5de}
+  .paths li a{display:grid;grid-template-columns:11.5rem 1fr;gap:.2rem 1.5rem;padding:1.05rem .25rem;border-bottom:1px solid #b9d5de;color:var(--ink);text-decoration:none;transition:background .15s,padding .15s}
+  .paths li a:hover{background:var(--haze);padding-left:1rem}
   .paths b{font:400 1.22rem/1.35 var(--serif)}
   .paths span{color:var(--soft)}
-  .paths a:hover span{color:var(--plum)}
+  .paths a:hover span{color:var(--deep)}
 
   .about blockquote p{font:400 clamp(1.7rem,3.6vw,2.95rem)/1.2 var(--serif);letter-spacing:-.012em;max-width:24em;text-wrap:balance}
   .about blockquote footer{margin-top:1.1rem;font-weight:650}
-  .about dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(2rem,4vw,4rem);margin-top:3.5rem;padding-top:2.25rem;border-top:5px solid var(--marigold)}
+  .about dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(2rem,4vw,4rem);margin-top:3.5rem;padding-top:2.25rem;border-top:5px solid var(--lagoon)}
   .about dt{font:400 1.6rem/1.2 var(--serif);margin-bottom:.4rem}
   .rev{margin-top:2.75rem;color:var(--soft)}
   .rev b{color:var(--ink)}
 
   .states{display:grid;grid-template-columns:1fr 1fr}
-  .states a{position:relative;color:#fff;text-decoration:none;display:grid;overflow:hidden;background:var(--plum)}
+  .states a{position:relative;color:#fff;text-decoration:none;display:grid;overflow:hidden;background:var(--deep)}
   .states a>*{grid-area:1/1}
   .states img{width:100%;height:clamp(24rem,44vw,36rem);object-fit:cover}
-  .states div{align-self:end;padding:7rem clamp(1.25rem,3.5vw,3.5rem) clamp(1.75rem,3vw,3rem);background:linear-gradient(transparent,#2b1033e8 55%)}
+  .states div{align-self:end;padding:7rem clamp(1.25rem,3.5vw,3.5rem) clamp(1.75rem,3vw,3rem);background:linear-gradient(transparent,#0b3242e8 55%)}
   .states h2{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:4px;text-underline-offset:.18em;transition:text-decoration-color .2s}
-  .states a:hover h2{text-decoration-color:var(--marigold)}
+  .states a:hover h2{text-decoration-color:var(--lagoon)}
   .states p{margin-top:.6rem;max-width:30em}
-  .states a:focus-visible{outline-offset:-6px;outline-color:var(--marigold)}
+  .states a:focus-visible{outline-offset:-6px;outline-color:var(--lagoon)}
   .fgrid{display:grid;grid-template-columns:1fr 1.55fr;gap:2.5rem clamp(3rem,7vw,7rem)}
 
   @media (max-width:56rem){

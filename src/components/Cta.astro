@@ -2,7 +2,7 @@
 import { person } from '../data/site';
 const { heading = 'What would you ask if you knew nobody would judge the question?', text = 'Start there. Tell Catalina where you are today, even if you are a year away from buying.' } = Astro.props;
 ---
-<section class="cta on-plum section">
+<section class="cta section">
   <div class="wrap grid">
     <h2>{heading}</h2>
     <div>
@@ -15,6 +15,6 @@ const { heading = 'What would you ask if you knew nobody would judge the questio
   .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem 5rem;align-items:end}
   h2{font-size:clamp(2rem,4.2vw,3.4rem)}
   .row{margin-top:1.75rem}
-  .cta{border-bottom:1px solid #5b3a67}
+  .cta{background:var(--haze)}
   @media (max-width:56rem){.grid{grid-template-columns:1fr}}
 </style>
