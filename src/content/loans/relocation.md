@@ -1,14 +1,18 @@
 ---
-title: Moving between California and Nevada, or starting over in either one
+title: Moving from California to Las Vegas (or back) with one loan officer licensed in both states
 short: Relocation
-description: Relocating to California or Nevada? How to time a sale and purchase, qualify with a new job and work with one loan officer licensed in both states.
-answer: If you are relocating, start your mortgage before you give notice or list your home. A new job can often be used to qualify, especially with a signed offer letter in the same line of work. Catalina Alvarado is licensed in both California and Nevada, so one person can help you plan a move in either direction.
+description: Moving from California to Las Vegas or Henderson? Work with one loan officer licensed in both states, and plan the sale, the new job and the loan together.
+answer: If you are moving from California to Las Vegas, Henderson or North Las Vegas, work with a loan officer licensed in both states. Catalina Alvarado, a Fairway branch manager in Las Vegas (NMLS #244848), is licensed in California and Nevada, so she can plan the sale of your California home and the loan on your Nevada home together. Start before you give notice or list.
 ask: What are you moving toward, and what does home need to look like when you get there?
-updated: 2026-12-22
+updated: 2026-12-29
 order: 6
 image: boxes
 imageAlt: Open moving boxes in a bright room with tall windows
 faqs:
+  - q: Which loan officer in Las Vegas is licensed in both California and Nevada?
+    a: Catalina Alvarado, loan officer and branch manager with Fairway Home Mortgage in Las Vegas (NMLS #244848), is licensed in both states. You can confirm any loan officer's state licenses on NMLS Consumer Access.
+  - q: Can I use the equity from my California home to buy in Las Vegas?
+    a: Yes. If you sell first, the proceeds can be your down payment. If you want to buy first, ask whether you qualify with both payments or whether a bridge option fits.
   - q: Can I get a mortgage before I start my new job?
     a: Sometimes. Some loan programs accept a signed offer letter with a start date close to closing. Self-employment or commission income usually needs more history.
   - q: Do I have to sell my current home first?
@@ -16,8 +20,19 @@ faqs:
 sources:
   - { name: "FHFA: 2027 conforming loan limits", url: "https://www.fhfa.gov/data/conforming-loan-limit" }
   - { name: "Nevada Department of Taxation", url: "https://tax.nv.gov/" }
+  - { name: "NMLS Consumer Access: check a loan officer's licenses", url: "https://www.nmlsconsumeraccess.org/" }
 related: [prequalification-vs-preapproval, what-are-closing-costs, how-much-house-can-i-afford]
 ---
+## Moving from California to Las Vegas or Henderson
+
+Most of Catalina's relocation buyers are coming from California. Because she is licensed in both states, the same person looks at the home you are selling and the one you are buying, so the timing, the equity and the new loan are planned together instead of by two lenders who never talk.
+
+| Step | California side | Nevada side |
+| --- | --- | --- |
+| 1 | Estimate your net from the sale | Get preapproved for Las Vegas, Henderson or North Las Vegas |
+| 2 | Decide whether to list now or after you buy | Compare HOA dues, insurance and property tax by community |
+| 3 | Keep your offer or transfer letter handy | Check [Nevada down payment programs](/questions/down-payment-assistance-nevada) if you qualify |
+
 ## Should you sell first or buy first?
 
 | | Sell first | Buy first |
